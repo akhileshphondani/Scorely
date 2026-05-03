@@ -2,18 +2,42 @@ import SportFilter from './SportFilter';
 
 export default function Sidebar() {
   return (
-    <aside className="hidden w-64 flex-col border-r border-brand-secondary bg-background md:flex">
-      <div className="flex-1 overflow-y-auto py-4">
-        <SportFilter />
-        
-        <div className="mt-8 px-4">
-          <div className="rounded-lg bg-brand-secondary/30 p-4 border border-brand-secondary/50">
-            <h4 className="text-sm font-medium text-brand-primary mb-1">Tailored for you</h4>
-            <p className="text-xs text-foreground/70 leading-relaxed">
-              Your dashboard feed is filtered by the sports selected above.
-            </p>
-          </div>
+    <aside className="hidden w-52 flex-col md:flex flex-shrink-0
+                      bg-white/60 dark:bg-[#0d1520]/60
+                      backdrop-blur-xl
+                      border-r border-black/5 dark:border-white/5">
+      <div className="flex-1 overflow-y-auto pt-8 pb-6">
+
+        {/* Header */}
+        <div className="px-5 mb-5">
+          <p className="text-[9px] font-black uppercase tracking-[0.3em] text-foreground/30">
+            Sports
+          </p>
+          <p className="text-[9px] uppercase tracking-[0.15em] text-foreground/20 mt-0.5">
+            Live Coverage
+          </p>
         </div>
+
+        <SportFilter />
+
+        {/* Info card */}
+        <div className="mx-4 mt-8 rounded-2xl p-4
+                        bg-gradient-to-br from-brand-accent/8 to-brand-accent/3
+                        border border-brand-accent/10">
+          <div className="mb-2 flex items-center gap-2">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-accent opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-accent" />
+            </span>
+            <span className="text-[10px] font-black uppercase tracking-[0.15em] text-brand-accent">
+              Personalised
+            </span>
+          </div>
+          <p className="text-[11px] leading-relaxed text-foreground/45">
+            Your feed updates live based on the sports you select above.
+          </p>
+        </div>
+
       </div>
     </aside>
   );
